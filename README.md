@@ -65,14 +65,4 @@ A centralized application with tailored features for both **Landlords** and **Re
 -  In-app messaging for instant coordination
 -  AI-powered recommendations and smart filtering
 
-
----
-
-## 👥 Team 404 Found
-
-- shubham Patel
-- Praveer 
-
-Project submitted for **CodeClash 2.0**
-
 ---
