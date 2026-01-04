@@ -39,15 +39,12 @@ export default class UserController {
 
       const registeredUser = await this.userRepository.registerUser(req.body);
 
-      // 🔥 Email is SIDE EFFECT → must NOT break signup
-      try {
-        await sendWelcomeEmail(registeredUser);
-      } catch (emailErr) {
-        console.log(
-          "Welcome email failed but user registered:",
-          emailErr.message
+      // ✅ NON-BLOCKING EMAIL (🔥 MOST IMPORTANT FIX)
+      setImmediate(() => {
+        sendWelcomeEmail(registeredUser).catch(err =>
+          console.log("Welcome email failed:", err.message)
         );
-      }
+      });
 
       return res.status(201).json({
         success: true,
@@ -147,12 +144,12 @@ export default class UserController {
 
       const resetToken = await user.getResetPasswordToken();
 
-      // 🔥 Email failure should NOT fail API
-      try {
-        await sendPasswordResetEmail(user, resetToken);
-      } catch (emailErr) {
-        console.log("Reset email failed:", emailErr.message);
-      }
+      // ✅ NON-BLOCKING RESET EMAIL
+      setImmediate(() => {
+        sendPasswordResetEmail(user, resetToken).catch(err =>
+          console.log("Reset email failed:", err.message)
+        );
+      });
 
       return res.status(200).json({
         success: true,
